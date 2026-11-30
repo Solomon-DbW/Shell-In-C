@@ -52,7 +52,6 @@ char *lsh_read_line(void) {
             buffer[position] = c;
         }
         position++
-    }
 
     // If we have exceeded the buffer, reallocate
     if (position >= bufsize) {
@@ -65,4 +64,16 @@ char *lsh_read_line(void) {
             }
         }
     }
+
+    char *line = NULL;
+    ssize_t bufsize = 0; // have getline allocate a buffer for us
+    if (getline(&line, &bufsize, stdin) == -1) {
+        if (feof(stdin)) {
+            exit(EXIT_SUCCESS);
+            perror("readline");
+    } else {
+        perror("readline");
+        exit(EXIT_FAILURE);
+    }
+    return line;
 }
